@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://bgogv4n7q16ey"]
+
+[ext_resource type="Script" uid="uid://bh6qokfkwtimy" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://8qnpf2g1fdcf" path="res://pen.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://csfpykrh6baoo" path="res://apple.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://d3p85fqxlxnk6" path="res://label.gd" id="4_1bvp3"]
+
+[node name="Main" type="Node2D"]
+position = Vector2(132, 73)
+script = ExtResource("1_h2yge")
+
+[node name="Pen" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(327, 428)
+
+[node name="Apple" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(-69, 322)
+
+[node name="Score" type="Label" parent="."]
+offset_left = -73.0
+offset_top = -7.0
+offset_right = -33.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 35
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_1bvp3")
+
+[node name="HighScore" type="Label" parent="."]
+offset_left = 663.0
+offset_top = -9.0
+offset_right = 727.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 35
+
+[connection signal="apple_position" from="Pen" to="." method="_on_pen_apple_position"]
+[connection signal="change_score" from="Pen" to="." method="_on_pen_change_score"]
+[connection signal="count_points" from="Pen" to="." method="_on_pen_count_points"]
+[connection signal="start_round" from="Pen" to="." method="_on_pen_start_round"]
+[connection signal="change_apple" from="Apple" to="." method="_on_apple_change_apple"]

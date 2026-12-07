@@ -1,0 +1,65 @@
+[gd_scene load_steps=7 format=3 uid="uid://bgogv4n7q16ey"]
+
+[ext_resource type="Script" uid="uid://bh6qokfkwtimy" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://8qnpf2g1fdcf" path="res://pen.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://csfpykrh6baoo" path="res://apple.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://d3p85fqxlxnk6" path="res://label.gd" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://b46v3mxytruvq" path="res://backround.png" id="5_lquwl"]
+
+[sub_resource type="GDScript" id="GDScript_lquwl"]
+
+[node name="Main" type="Node2D"]
+position = Vector2(132, 73)
+script = ExtResource("1_h2yge")
+
+[node name="Pen" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(327, 428)
+
+[node name="Apple" parent="." groups=["Apples"] instance=ExtResource("2_0xm2m")]
+position = Vector2(-66, 320)
+
+[node name="Score" type="Label" parent="."]
+offset_left = -49.0
+offset_top = -42.0
+offset_right = 52.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 50
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_1bvp3")
+
+[node name="HighScore" type="Label" parent="."]
+offset_left = 279.0
+offset_top = 158.0
+offset_right = 464.0
+offset_bottom = 306.0
+theme_override_colors/font_color = Color(0.783051, 0.290336, 0.847002, 1)
+theme_override_font_sizes/font_size = 60
+text = "49"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+light_mask = 16
+z_index = -1
+offset_left = -132.0
+offset_top = -213.0
+offset_right = 1019.0
+offset_bottom = 811.0
+texture = ExtResource("5_lquwl")
+
+[node name="Button" type="Button" parent="."]
+z_index = 1
+offset_left = 269.0
+offset_top = 466.0
+offset_right = 376.0
+offset_bottom = 522.0
+text = "RETRY"
+script = SubResource("GDScript_lquwl")
+
+[connection signal="apple_position" from="Pen" to="." method="_on_pen_apple_position"]
+[connection signal="change_score" from="Pen" to="." method="_on_pen_change_score"]
+[connection signal="count_points" from="Pen" to="." method="_on_pen_count_points"]
+[connection signal="game_over" from="Pen" to="." method="_on_pen_game_over"]
+[connection signal="start_round" from="Pen" to="." method="_on_pen_start_round"]
+[connection signal="change_apple" from="Apple" to="." method="_on_apple_change_apple"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

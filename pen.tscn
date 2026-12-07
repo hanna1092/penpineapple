@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://8qnpf2g1fdcf"]
+
+[ext_resource type="Script" uid="uid://dq2t8h6cd1e4s" path="res://pen.gd" id="1_7dvce"]
+[ext_resource type="Texture2D" uid="uid://tw3r0cqlxxjl" path="res://Pen.png" id="2_7dvce"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(12, 65)
+
+[node name="pen" type="StaticBody2D"]
+script = ExtResource("1_7dvce")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-5.99999, 58.5)
+scale = Vector2(0.207792, 0.169451)
+texture = ExtResource("2_7dvce")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-6, 58.5)
+shape = SubResource("RectangleShape2D_1bvp3")
+one_way_collision_margin = 0.0
